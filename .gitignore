@@ -1,0 +1,12 @@
+*.log
+*.tmp
+*.bak
+*.pyc
+__pycache__/
+.env
+.env.*
+logs/
+debug/
+/Back_end_Factory_Code_and_Folders/david_xygrib_stuff/bin/cnvgrib
+/Back_end_Factory_Code_and_Folders/david_xygrib_stuff/bin/degrib
+/Back_end_Factory_Code_and_Folders/david_xygrib_stuff/bin/wgrib

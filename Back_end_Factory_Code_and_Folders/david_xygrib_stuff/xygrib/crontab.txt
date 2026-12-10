@@ -1,0 +1,57 @@
+# 
+# m h  dom mon dow   command
+SHELL=/bin/bash
+#PATH=.:/home/david/bin:/home/david/:.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/loc$
+#MAILTO=norulz.gal@gmail.com
+
+*/20 * * * * /home/david/xygrib/remote/scripts/purge.sh
+
+
+
+40  4 * * * . /home/david/.profile; /home/david/xygrib/gfs_wrapper.sh 00 > /dev/null
+40 10 * * * . /home/david/.profile; /home/david/xygrib/gfs_wrapper.sh 06 > /dev/null
+40 16 * * * . /home/david/.profile; /home/david/xygrib/gfs_wrapper.sh 12 > /dev/null
+40 22 * * * . /home/david/.profile; /home/david/xygrib/gfs_wrapper.sh 18 > /dev/null
+
+26  4 * * * . /home/david/.profile; /home/david/xygrib/ww3_wrapper.sh 00 > /dev/null
+26 10 * * * . /home/david/.profile; /home/david/xygrib/ww3_wrapper.sh 06 > /dev/null
+26 16 * * * . /home/david/.profile; /home/david/xygrib/ww3_wrapper.sh 12 > /dev/null
+26 22 * * * . /home/david/.profile; /home/david/xygrib/ww3_wrapper.sh 18 > /dev/null
+
+
+45  2 * * * . /home/david/.profile; /home/david/xygrib/nam_all_wrapper.sh 00 > /dev/null
+45  8 * * * . /home/david/.profile; /home/david/xygrib/nam_all_wrapper.sh 06 > /dev/null
+45 14 * * * . /home/david/.profile; /home/david/xygrib/nam_all_wrapper.sh 12 > /dev/null
+45 20 * * * . /home/david/.profile; /home/david/xygrib/nam_all_wrapper.sh 18 > /dev/null
+
+55  4 * * * . /home/david/.profile; /home/david/xygrib/gwam_wrapper.sh 00 > /dev/null
+40 16 * * * . /home/david/.profile; /home/david/xygrib/gwam_wrapper.sh 12 > /dev/null
+
+35  4 * * * . /home/david/.profile; /home/david/xygrib/ewam_wrapper.sh 00 > /dev/null
+35 16 * * * . /home/david/.profile; /home/david/xygrib/ewam_wrapper.sh 12 > /dev/null
+
+45  3 * * * . /home/david/.profile; /home/david/xygrib/icon_wrapper.sh 00 > /dev/null
+45 15 * * * . /home/david/.profile; /home/david/xygrib/icon_wrapper.sh 12 > /dev/null
+
+55  3 * * * . /home/david/.profile; /home/david/xygrib/arpege_wrapper.sh 00 > /dev/null
+55 15 * * * . /home/david/.profile; /home/david/xygrib/arpege_wrapper.sh 12 > /dev/null
+
+20  8 * * * . /home/david/.profile; /home/david/xygrib/ecmwf_wrapper.sh 00 > /dev/null
+20 20 * * * . /home/david/.profile; /home/david/xygrib/ecmwf_wrapper.sh 12 > /dev/null
+
+45  3 * * * . /home/david/.profile; /home/david/xygrib/icon_eu_wrapper.sh 00 > /dev/null
+45  9 * * * . /home/david/.profile; /home/david/xygrib/icon_eu_wrapper.sh 06 > /dev/null
+45 15 * * * . /home/david/.profile; /home/david/xygrib/icon_eu_wrapper.sh 12 > /dev/null
+45 21 * * * . /home/david/.profile; /home/david/xygrib/icon_eu_wrapper.sh 18 > /dev/null
+
+20  4 * * * . /home/david/.profile; /home/david/xygrib/arpege_eu_wrapper.sh 00 > /dev/null
+20 10 * * * . /home/david/.profile; /home/david/xygrib/arpege_eu_wrapper.sh 06 > /dev/null
+20 16 * * * . /home/david/.profile; /home/david/xygrib/arpege_eu_wrapper.sh 12 > /dev/null
+20 22 * * * . /home/david/.profile; /home/david/xygrib/arpege_eu_wrapper.sh 18 > /dev/null
+
+15  5 * * * . /home/david/.profile; /home/david/xygrib/arome_025_wrapper.sh 00 > /dev/null
+15 11 * * * . /home/david/.profile; /home/david/xygrib/arome_025_wrapper.sh 06 > /dev/null
+15 17 * * * . /home/david/.profile; /home/david/xygrib/arome_025_wrapper.sh 12 > /dev/null
+15 23 * * * . /home/david/.profile; /home/david/xygrib/arome_025_wrapper.sh 18 > /dev/null
+
+

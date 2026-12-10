@@ -1,0 +1,11 @@
+Start of log called by wave_remote
+gwam_p25_12
+3
+1748779200
+275:281 24.5:30.0
+:HTSGW:|:WVHGT:|:WVDIR:|:WVPER:
+/var/www/grbsrv/downloads/1748718406428/wave.grb2
+1748692800
+275:281
+24.5:30.0
+End of log

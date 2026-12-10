@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+	$('#idForm').submit(function(e) {
+
+		var url = "http://grbsrv.opengribs.org/getmytest2.php"; // the script where you handle the form input.
+		
+		$.ajax({
+			   type: "GET",
+			   url: url,
+			   data: $("#idForm").serialize(), // serializes the form's elements.
+			   success: function(data)
+			   {
+				   $("#resultarea").html(data); // show response from the php script.
+			   }
+			 });
+
+		e.preventDefault(); // avoid to execute the actual submit of the form.
+	});
+});
+</script>
+
+</head>
+<body>
+
+<h3>Test Grib Server</h3>
+
+<form id="idForm" action="getmygribs.php" method="GET">
+  model:<br>
+<input type="text" name="model" value="gfs_p10_"> (gfs_p25_, gfs_p50_, gfs_1p0_, icon_p25_, arpege_p50_)
+  <br>
+  la1:<br>
+<input type="text" name="la1" value="29"> (South)
+  <br>
+  la2:<br>
+<input type="text" name="la2" value="40"> (North)
+  <br>
+  lo1:<br>
+<input type="text" name="lo1" value="30"> (West)
+  <br>
+  lo2:<br>
+<input type="text" name="lo2" value="39"> (East)
+  <br>
+  intv:<br>
+<input type="text" name="intv" value="3"> (Interval between forecasts 3,6,12)
+  <br>
+  days:<br>
+<input type="text" name="days" value="2"> (Length in days gfs 1-10, icon 1-8, arpege 1-4)
+  <br>
+  cyc:<br>
+<input type="text" name="cyc" value="last"> (Run cycle gfs 00,06,12,18,last ; icon & arpege 00,12,last)
+  <br>
+  par:<br>
+<input type="text" name="par" value="W;P;R;"> (wind=W;,pmsl=P;,clouds=C;,tmp=T;,rain=R;rh=H;,isotherm0C-I,snod=S;snpos=s;frzRain=Z;,cape=c;cin=i;gust=G;,2;-9; altitude data)
+  <br>
+  wmdl:<br>
+<input type="text" name="wmdl" value="none"> (Wave model none, ww3_p50_, gwam_p25_, ewam_p05_)
+  <br>
+  wpar:<br>
+<input type="text" name="wpar" value=""> (Wave params: sgh=s; ,wwhgt=h; , wwdir=d; , wwper=p; , swhgt=H;, swdir=D; , swper =P;)
+  <br>
+
+  <input type="submit" value="Submit">
+</form> 
+
+<div id="resultarea"></div>
+</body>
+</html>

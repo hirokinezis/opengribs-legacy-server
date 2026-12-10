@@ -1,0 +1,79 @@
+#!/usr/bin/python
+
+import subprocess
+import sys
+import os
+import glob
+import time
+import datetime
+
+tstart = time.time()
+print("*******************************************************")
+print("Started at %s") % datetime.datetime.fromtimestamp(tstart).strftime('%Y-%m-%d %H:%M:%S')
+etaTime = (datetime.datetime.fromtimestamp(tstart) + datetime.timedelta(minutes=90)).strftime('%H:%M')
+
+## update status file
+print("updating status file")
+return_code = subprocess.call("sudo ./set_gfs_status_wip.sh %s " % etaTime, shell=True)
+print("Return code for updating status file is %d" % return_code)
+return_code = subprocess.call("rsync -q -e ssh /home/ubuntu/status/gfs_status.txt ubuntu@opengribs:/var/www/grbsrv/status/", shell=True)
+print("Return code for transferring status file is %d" % return_code)
+
+debug = False
+# print sys.argv
+# print len(sys.argv)
+os.chdir("/home/ubuntu/gfs25/raw")
+print "current directory is %s" % os.getcwd()
+
+## just in case, delete any remaining files
+griblist = glob.glob('gfs.0p25*.grb2')
+for grib in griblist:
+	os.remove(grib)
+
+if (len(sys.argv) < 2):
+	print "Refhour parameter missing"
+	sys.exit(1)
+	
+refhour = sys.argv[1]
+currentHour = datetime.datetime.fromtimestamp(tstart).strftime('%H')
+
+## cycle publish at about 4 hrs later 
+## thus if current hour UTC is less than (refhour + 4) mod 24 , 
+## then we probably need to set the refdate back by one day
+if ( int(currentHour) >= (int(refhour) + 4) % 24 ) :
+	refdate = datetime.datetime.fromtimestamp(tstart).strftime('%Y%m%d')
+else :
+	refdate = (datetime.datetime.fromtimestamp(tstart) - datetime.timedelta(days=1)).strftime('%Y%m%d')
+
+print("Refdate is %s" % refdate)
+
+if (len(sys.argv) == 3) :
+	debug = True
+	
+print "Refhour is %s" % refhour
+print "Debug is ", debug
+
+
+
+
+# baseurl="https://www.ftp.ncep.noaa.gov/data/nccf/com/gfs/prod/gfs.20201026/00/gfs.t00z.pgrb2.0p25.f036"
+gstr=":REFC:|:PRMSL:|:PRES:surface:|HGT:0C isotherm:|:CAPE:surface:|CIN:surface:|:GUST:|:SNOD:|:CSNOW:|:TCDC:entire atmosphere:|:APCP:|:CFRZR:|:TMAX:|:TMIN:|:TMP:2 m above ground:|:RH:2 m above ground:|:UGRD:10 m above ground:|:VGRD:10 m above ground:|:(UGRD|VGRD|TMP|RH|HGT):(1000|975|950|925|900|850|750|700|650|600|550|500|400|300|200|100) mb:"
+
+## download f000, f003, f006 ... f240
+for i in xrange(0,241,3):
+	print "Downloading grib for f{:03d}".format(i)
+	# return_code = subprocess.call('wget -q -O gfs.0p25.{}.t{}z.f{:03d}.grb2 "{}" > /dev/null '.format(refdate, refhour, i, url.format(refhour, i, refdate, refhour)), shell=True)
+	url = "https://www.ftp.ncep.noaa.gov/data/nccf/com/gfs/prod/gfs.{}/{}/gfs.t{}z.pgrb2.0p25.f{:03d}".format(refdate, refhour, refhour, i)
+	return_code = subprocess.call('~/bin/get_inv.pl {}.idx | egrep "{}" | ~/bin/get_grib.pl {} gfs.0p25.{}.t{}z.f{:03d}.grb2 > /dev/null '.format(url, gstr, url, refdate, refhour, i), shell=True)
+	print("Return code for download is %d" % return_code)
+	time.sleep(2)
+
+	
+
+	
+print("\nProcessing complete\n")
+tend = time.time()
+print("Ended at %s") % datetime.datetime.fromtimestamp(tend).strftime('%Y-%m-%d %H:%M:%S')
+print("Job took %f minutes") % ((tend - tstart) / 60)
+print("*******************************************************")
+	
